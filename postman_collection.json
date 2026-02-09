@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "Energy Ingestion Engine API",
+    "description": "Collection for testing the Energy Ingestion Engine endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Ingestion",
+      "item": [
+        {
+          "name": "Ingest Meter Telemetry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"meterId\": \"MTR001\",\n  \"kwhConsumedAc\": 0.15,\n  \"voltage\": 240.0,\n  \"timestamp\": \"2025-02-09T10:30:00Z\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/v1/ingest/meter",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["v1", "ingest", "meter"]
+            }
+          }
+        },
+        {
+          "name": "Ingest Vehicle Telemetry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": \"VEH001\",\n  \"soc\": 85.5,\n  \"kwhDeliveredDc\": 0.128,\n  \"batteryTemp\": 32.5,\n  \"timestamp\": \"2025-02-09T10:30:00Z\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/v1/ingest/vehicle",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["v1", "ingest", "vehicle"]
+            }
+          }
+        },
+        {
+          "name": "Batch Ingest Meter Telemetry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": [\n    {\n      \"meterId\": \"MTR001\",\n      \"kwhConsumedAc\": 0.1,\n      \"voltage\": 240.0,\n      \"timestamp\": \"2025-02-09T10:30:00Z\"\n    },\n    {\n      \"meterId\": \"MTR002\",\n      \"kwhConsumedAc\": 0.12,\n      \"voltage\": 239.5,\n      \"timestamp\": \"2025-02-09T10:30:00Z\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/v1/ingest/meter/batch",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["v1", "ingest", "meter", "batch"]
+            }
+          }
+        },
+        {
+          "name": "Batch Ingest Vehicle Telemetry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": [\n    {\n      \"vehicleId\": \"VEH001\",\n      \"soc\": 85.5,\n      \"kwhDeliveredDc\": 0.085,\n      \"batteryTemp\": 32.5,\n      \"timestamp\": \"2025-02-09T10:30:00Z\"\n    },\n    {\n      \"vehicleId\": \"VEH002\",\n      \"soc\": 70.2,\n      \"kwhDeliveredDc\": 0.10,\n      \"batteryTemp\": 35.0,\n      \"timestamp\": \"2025-02-09T10:30:00Z\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/v1/ingest/vehicle/batch",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["v1", "ingest", "vehicle", "batch"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Get Vehicle Performance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/v1/analytics/performance/VEH001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["v1", "analytics", "performance", "VEH001"]
+            }
+          }
+        },
+        {
+          "name": "Refresh Materialized Views",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/v1/analytics/refresh-views",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["v1", "analytics", "refresh-views"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
